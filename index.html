@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateSEO | Premium Real Estate Content Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <span class="logo-icon">E</span>
+                    <span class="logo-text">Estate<span>SEO</span></span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" id="btn-new-blog">New Article</a></li>
+                        <li><a href="#" id="btn-history">History</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Input Section -->
+            <section id="input-section" class="card fade-in">
+                <div class="section-header">
+                    <h1>Generate Rankable Real Estate Content</h1>
+                    <p>Enter your topic and let our AI expert craft a 3,000+ word SEO masterpiece.</p>
+                </div>
+
+                <form id="generator-form">
+                    <div class="form-group">
+                        <label for="topic">Blog Title or Primary Keyword</label>
+                        <input type="text" id="topic" placeholder="e.g., Best Areas to Buy Property in Mumbai 2026" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Target Location</label>
+                            <select id="location">
+                                <option value="Global">Global</option>
+                                <option value="India">India</option>
+                                <option value="Dubai">Dubai</option>
+                                <option value="USA">USA</option>
+                                <option value="UK">UK</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="blog-type">Blog Type</label>
+                            <select id="blog-type">
+                                <option value="Investment Guide">Investment Guide</option>
+                                <option value="Buying Guide">Buying Guide</option>
+                                <option value="Luxury Market Analysis">Luxury Market Analysis</option>
+                                <option value="Rental Yield Report">Rental Yield Report</option>
+                                <option value="First-Time Buyer Tips">First-Time Buyer Tips</option>
+                                <option value="Neighborhood Spotlight">Neighborhood Spotlight</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tone">Tone of Voice</label>
+                            <select id="tone">
+                                <option value="Professional & Persuasive">Professional & Persuasive</option>
+                                <option value="Luxury & Exclusive">Luxury & Exclusive</option>
+                                <option value="Data-Driven & Analytical">Data-Driven & Analytical</option>
+                                <option value="Beginner-Friendly">Beginner-Friendly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="btn-primary">
+                        <span class="btn-text">Generate SEO Article</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loading-section" class="hidden text-center">
+                <div class="loading-container">
+                    <div class="spinner"></div>
+                    <h2 id="loading-status">Analyzing SERP Trends...</h2>
+                    <p id="loading-subtext">Our AI expert is researching keywords and structuring your 3,000-word article.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section id="output-section" class="hidden">
+                <div class="output-actions">
+                    <button id="btn-back" class="btn-outline">← Back</button>
+                    <div class="export-group">
+                        <button id="btn-copy-html" class="btn-secondary">Copy HTML</button>
+                        <button id="btn-download-html" class="btn-secondary">Download .html</button>
+                        <button id="btn-download-md" class="btn-secondary">Download .md</button>
+                    </div>
+                </div>
+
+                <!-- SEO Sidebar -->
+                <div class="blog-layout">
+                    <aside class="seo-sidebar">
+                        <div class="card">
+                            <h3>SEO Insights</h3>
+                            <div class="seo-metric">
+                                <span class="label">Keyword Difficulty</span>
+                                <div class="difficulty-meter">
+                                    <div class="meter-fill" id="kd-fill" style="width: 65%;"></div>
+                                </div>
+                                <span class="value" id="kd-value">Medium (65/100)</span>
+                            </div>
+                            <div class="seo-item">
+                                <span class="label">Primary Keyword</span>
+                                <code id="primary-kw">-</code>
+                            </div>
+                            <div class="seo-item">
+                                <span class="label">Secondary Keywords</span>
+                                <div id="secondary-kws" class="tag-cloud"></div>
+                            </div>
+                            <div class="seo-item">
+                                <span class="label">LSI Keywords</span>
+                                <div id="lsi-kws" class="tag-cloud"></div>
+                            </div>
+                            <div class="seo-item">
+                                <span class="label">Word Count</span>
+                                <span class="value" id="word-count">0 words</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Blog Content -->
+                    <article id="blog-content" class="blog-preview card">
+                        <!-- Content will be injected here -->
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2026 EstateSEO. Professional Real Estate Content Engine.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">History</h3>
+                <button id="close-modal">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- History items -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
